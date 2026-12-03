@@ -2,9 +2,10 @@
   "name": "tj-bio-site",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/prerender.mjs && node scripts/check.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
