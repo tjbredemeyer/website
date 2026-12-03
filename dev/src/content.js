@@ -1,14 +1,8 @@
 export const SITE = 'https://tjbredemeyer.com';
 
-export const HUBSPOT = 'https://meetings.hubspot.com/tjbredemeyer/one-on-one';
-export const EMAIL = 'tj@teicor.com';
-export const MAILTO = 'mailto:tj@teicor.com';
-export const SPEAK_MAILTO = 'mailto:tj@teicor.com?subject=Book%20TJ%20to%20speak';
 export const TEICOR = 'https://teicor.com/';
 export const LINKEDIN = 'https://www.linkedin.com/in/tjbredemeyer/';
 export const X = 'https://x.com/tjbredemeyer';
-export const PHONE_DISPLAY = '+1 (310) 905-9591';
-export const PHONE_TEL = 'tel:+13109059591';
 
 export const TAGLINE = "Run it like you're selling it.";
 export const SUBHEAD = 'Clean numbers. Hard work. Big exit.';

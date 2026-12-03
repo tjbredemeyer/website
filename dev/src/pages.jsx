@@ -1,11 +1,6 @@
 import {
-  EMAIL,
-  HUBSPOT,
   LINKEDIN,
-  PHONE_DISPLAY,
-  PHONE_TEL,
   PLAIN_LINE,
-  SPEAK_MAILTO,
   SUBHEAD,
   TAGLINE,
   TEICOR,
@@ -15,7 +10,7 @@ import {
   topics,
   whoItems,
 } from './content.js';
-import { Actions, BioList, OutLink, Photo, SellingHeadline } from './chrome.jsx';
+import { Actions, BioList, BookCall, EmailMe, OutLink, Photo, SellingHeadline } from './chrome.jsx';
 
 function AboutCopy() {
   return (
@@ -72,9 +67,7 @@ export function HomePage() {
             firm for CPG brands.
           </p>
           <Actions>
-            <OutLink className="btn btn-primary" href={HUBSPOT}>
-              Get in touch
-            </OutLink>
+            <BookCall className="btn btn-primary" />
             <a className="btn btn-line" href="/speaking">
               Book TJ to speak
             </a>
@@ -121,9 +114,7 @@ export function HomePage() {
             one.
           </p>
           <Actions>
-            <OutLink className="btn btn-primary" href={HUBSPOT}>
-              Get in touch
-            </OutLink>
+            <BookCall className="btn btn-primary" />
           </Actions>
         </div>
       </section>
@@ -175,9 +166,7 @@ export function HomePage() {
             Founders can book time. Hosts and editors can get a bio, topics, and a one-sheet.
           </p>
           <Actions>
-            <OutLink className="btn btn-primary" href={HUBSPOT}>
-              Get in touch
-            </OutLink>
+            <BookCall className="btn btn-primary" />
             <a className="btn btn-line" href="/speaking">
               Book TJ to speak
             </a>
@@ -237,9 +226,7 @@ export function AboutPage() {
             If you want to talk about your brand, or have me on a show or a stage, let's talk.
           </p>
           <Actions>
-            <OutLink className="btn btn-primary" href={HUBSPOT}>
-              Get in touch
-            </OutLink>
+            <BookCall className="btn btn-primary" />
             <a className="btn btn-line" href="/speaking">
               Book TJ to speak
             </a>
@@ -263,12 +250,10 @@ export function SpeakingPage() {
             brand toward an exit.
           </p>
           <Actions>
-            <a className="btn btn-primary" href={SPEAK_MAILTO}>
+            <EmailMe className="btn btn-primary" speak label="Ask me on">
               Ask me on
-            </a>
-            <OutLink className="btn btn-line" href={HUBSPOT}>
-              Get in touch
-            </OutLink>
+            </EmailMe>
+            <BookCall className="btn btn-line" />
           </Actions>
         </div>
         <div className="hero-photo">
@@ -302,8 +287,7 @@ export function SpeakingPage() {
               topics, a headshot, and contact.
             </p>
             <p>
-              Until then, use the <a href="#bios">bios</a> on this page or email{' '}
-              <a href={SPEAK_MAILTO}>{EMAIL}</a>.
+              Until then, use the <a href="#bios">bios</a> on this page or <EmailMe speak label="Email me" />.
             </p>
           </div>
         </div>
@@ -325,11 +309,8 @@ export function SpeakingPage() {
             If you are booking a podcast, a panel, or commentary on CPG finance, email me. I will
             send a bio, topics, and the one-sheet.
           </p>
-          <p className="source">Email</p>
           <p>
-            <a className="big-mail" href={SPEAK_MAILTO}>
-              {EMAIL}
-            </a>
+            <EmailMe className="big-mail btn-text" speak label="Email me" />
           </p>
         </div>
       </section>
@@ -383,8 +364,7 @@ export function WritingPage() {
       <section className="section-pad rule-top">
         <div className="wrap">
           <p className="lead limit">
-            For a contributed piece or a quote on CPG finance, email me at{' '}
-            <a href="mailto:tj@teicor.com">{EMAIL}</a>.
+            For a contributed piece or a quote on CPG finance, <EmailMe className="btn-text" label="Email me" />.
           </p>
         </div>
       </section>
@@ -412,9 +392,7 @@ export function ContactPage() {
               Teicor.
             </p>
             <Actions>
-              <OutLink className="btn btn-primary" href={HUBSPOT}>
-                Get in touch
-              </OutLink>
+              <BookCall className="btn btn-primary" />
               <OutLink className="btn btn-line" href={TEICOR}>
                 Visit teicor.com
               </OutLink>
@@ -427,9 +405,7 @@ export function ContactPage() {
               speaker one-sheet.
             </p>
             <p>
-              <a className="big-mail" href="mailto:tj@teicor.com">
-                {EMAIL}
-              </a>
+              <EmailMe className="big-mail btn-text" label="Email me" />
             </p>
             <p>
               <a className="text-link" href="/speaking">
@@ -449,19 +425,13 @@ export function ContactPage() {
             <div>
               <dt>Email</dt>
               <dd>
-                <a href="mailto:tj@teicor.com">{EMAIL}</a>
-              </dd>
-            </div>
-            <div>
-              <dt>Tel</dt>
-              <dd>
-                <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
+                <EmailMe className="btn-text" label="Email me" />
               </dd>
             </div>
             <div>
               <dt>Cal</dt>
               <dd>
-                <OutLink href={HUBSPOT}>Get in touch</OutLink>
+                <BookCall className="btn-text" />
               </dd>
             </div>
             <div>

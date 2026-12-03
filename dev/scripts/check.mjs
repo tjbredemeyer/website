@@ -31,7 +31,7 @@ const pages = {
       'All writing',
       "If that's where you're headed, let's talk.",
       'Read more about TJ',
-      'https://meetings.hubspot.com/tjbredemeyer/one-on-one',
+      'Book a call',
       'application/ld+json',
     ],
     canonical: 'https://tjbredemeyer.com/',
@@ -60,7 +60,7 @@ const pages = {
     required: [
       'Book TJ to speak',
       'Ask me on',
-      'mailto:tj@teicor.com?subject=Book%20TJ%20to%20speak',
+      'Email me',
       'Cash across Shopify, Amazon, and retail',
       "You cannot run a brand on one channel's cash picture.",
       'What exit-ready looks like from day one.',
@@ -85,7 +85,8 @@ const pages = {
       'Inventory Management in CPG: Fix Cash Pressure as You Scale',
       'How to Budget for Customer Acquisition Cost (CAC)',
       '5 Ways Your Profit and Loss Statement Is Lying to You',
-      'For a contributed piece or a quote on CPG finance, email me at',
+      'For a contributed piece or a quote on CPG finance',
+      'Email me',
       'https://teicor.com/blog/why-your-profit-and-loss-statement-is-probably-lying-to-you',
     ],
     canonical: 'https://tjbredemeyer.com/writing',
@@ -99,8 +100,8 @@ const pages = {
       'For founders',
       'For hosts and editors',
       'Topics and bios',
-      '+1 (310) 905-9591',
-      'tel:+13109059591',
+      'Book a call',
+      'Email me',
       'linkedin.com/in/tjbredemeyer',
       '@tjbredemeyer',
       'Direct',
@@ -206,6 +207,34 @@ for (const loc of [
   'https://tjbredemeyer.com/contact',
 ]) {
   if (!sitemap.includes(loc)) fail(`sitemap missing ${loc}`);
+}
+
+const secretNeedles = [
+  'tj@teicor.com',
+  'teicor.com?subject',
+  'meetings.hubspot.com',
+  'one-on-one',
+  '3109059591',
+  '310) 905',
+  '905-9591',
+];
+
+function walk(dir, acc = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, acc);
+    else acc.push(full);
+  }
+  return acc;
+}
+
+for (const file of walk(dist)) {
+  if (file.endsWith('.webp') || file.endsWith('.png') || file.endsWith('.jpg')) continue;
+  const body = fs.readFileSync(file);
+  const text = body.toString('utf8');
+  for (const needle of secretNeedles) {
+    if (text.includes(needle)) fail(`${path.relative(dist, file)} contains ${needle}`);
+  }
 }
 
 if (failed) {

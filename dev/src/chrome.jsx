@@ -1,15 +1,7 @@
 import React from 'react';
-import {
-  HUBSPOT,
-  LINKEDIN,
-  MAILTO,
-  PLAIN_LINE,
-  TEICOR,
-  X,
-  bios,
-  nav,
-} from './content.js';
+import { LINKEDIN, PLAIN_LINE, TEICOR, X, bios, nav } from './content.js';
 import { photos } from './photos.js';
+import { openBooking, openEmail } from './reveal.js';
 
 function externalProps(href) {
   if (href.startsWith('http')) {
@@ -63,9 +55,7 @@ export function Header({ path }) {
               <NavLinks path={path} />
             </nav>
           </details>
-          <OutLink className="btn btn-primary" href={HUBSPOT}>
-            Get in touch
-          </OutLink>
+          <BookCall className="btn btn-primary" />
         </div>
       </div>
     </header>
@@ -101,10 +91,10 @@ export function Footer() {
         </nav>
         <ul className="footer-links">
           <li>
-            <OutLink href={HUBSPOT}>Get in touch</OutLink>
+            <BookCall className="btn-text" />
           </li>
           <li>
-            <a href={MAILTO}>tj@teicor.com</a>
+            <EmailMe className="btn-text" />
           </li>
           <li>
             <OutLink href={TEICOR}>teicor.com</OutLink>
@@ -150,6 +140,39 @@ export function Photo({ id, priority = false, frame = '' }) {
 
 export function Actions({ children }) {
   return <div className="actions">{children}</div>;
+}
+
+function Reveal({ kind, speak = false, className = '', label, children }) {
+  function onClick() {
+    if (kind === 'book') openBooking();
+    else openEmail(speak);
+  }
+  return (
+    <>
+      <button type="button" className={`reveal-btn ${className}`.trim()} aria-label={label} onClick={onClick}>
+        {children}
+      </button>
+      <a className={`reveal-fallback ${className}`.trim()} href="/contact">
+        {children}
+      </a>
+    </>
+  );
+}
+
+export function BookCall({ className = '' }) {
+  return (
+    <Reveal kind="book" className={className} label="Book a call">
+      Book a call
+    </Reveal>
+  );
+}
+
+export function EmailMe({ className = '', speak = false, children = 'Email me', label = 'Email me' }) {
+  return (
+    <Reveal kind="email" speak={speak} className={className} label={label}>
+      {children}
+    </Reveal>
+  );
 }
 
 export function CopyButton({ text, label }) {
