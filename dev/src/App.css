@@ -393,8 +393,10 @@ a { color: inherit; }
 .text-link,
 .big-mail,
 .direct a,
+.direct button,
 .footer-nav a,
-.footer-links a {
+.footer-links a,
+.footer-links button {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -407,6 +409,33 @@ a { color: inherit; }
   letter-spacing: -0.02em;
   text-underline-offset: 4px;
 }
+
+button.btn-text,
+button.big-mail {
+  display: inline;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  white-space: normal;
+}
+
+button.big-mail { font-size: clamp(22px, 3vw, 34px); font-weight: 500; letter-spacing: -0.02em; }
+
+.reveal-fallback { display: none; }
+
+.no-js .reveal-btn { display: none; }
+
+.no-js .reveal-fallback.btn { display: inline-flex; }
+
+.no-js .reveal-fallback.btn-text,
+.no-js .reveal-fallback.big-mail { display: inline; }
 
 .on-ink,
 .band,
