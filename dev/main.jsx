@@ -1,10 +1,17 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './src/App.jsx';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { App } from './src/App.jsx';
 import './src/App.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const el = document.getElementById('root');
+const app = (
   <React.StrictMode>
-    <App />
+    <App url={window.location.pathname} />
   </React.StrictMode>
 );
+
+if (el.dataset.prerender === '1') {
+  hydrateRoot(el, app);
+} else {
+  createRoot(el).render(app);
+}
