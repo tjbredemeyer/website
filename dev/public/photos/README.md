@@ -1,15 +1,13 @@
-# Photo slots
+# Photos
 
-The portrait shoot is not in yet. These files are neutral dark placeholders. They are not a likeness of TJ.
+These are the web files for the shot list. Originals are not in the repo.
 
-Swap a slot by replacing the file and updating the matching entry in `src/photos.js` (`src`, `width`, `height`, and `alt`). Use a real black-and-white photograph. Do not drop a generated face in this folder.
-
-| File | Where it shows | Crop to plan for |
+| Files | Shot | Where it shows |
 | --- | --- | --- |
-| `hero.svg` | Home hero, right side | Vertical, mid-chest up, subject on the right |
-| `about.svg` | Home, about teaser | Vertical, mid-chest up |
-| `portrait.svg` | About, opening photograph | Wide on desktop, taller on a phone |
-| `story.svg` | About, beside the story | Vertical |
-| `speaking.svg` | Speaking hero | Formal head-and-shoulders |
+| `hero-*` | 01 home hero, 2400x1350 | Home hero. Face sits right of center. |
+| `about-*` | 02 about portrait, 1500x2000 | About, opening photograph |
+| `speaking-*` | 03 speaking, 1500x2000 | Speaking hero |
+| `candid-*` | 06 candid, 2000x1500 | Home about teaser and About story |
+| `headshot-*` | 04 profile headshot, 1200x1200 | Social image base |
 
-Each image is referenced from one place, `src/photos.js`.
+`05-banner-master` and `06-candid-16x9` are alternates and are not used in the page layouts. Paths and alt text are set in `src/photos.js`.

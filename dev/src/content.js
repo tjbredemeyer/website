@@ -125,6 +125,7 @@ const person = {
     url: 'https://teicor.com/',
   },
   url: 'https://tjbredemeyer.com/',
+  image: 'https://tjbredemeyer.com/photos/headshot.jpg',
   sameAs: [LINKEDIN, X],
 };
 
@@ -191,7 +192,7 @@ function escapeAttr(value) {
 export function renderHead(page) {
   const url = page.path === '/' ? `${SITE}/` : `${SITE}${page.path}`;
   const image = `${SITE}/og.png`;
-  const imageAlt = "TJ Bredemeyer. Run it like you're selling it.";
+  const imageAlt = "Black and white headshot of TJ Bredemeyer. Run it like you're selling it.";
   const tags = [
     `<meta name="description" content="${escapeAttr(page.description)}" />`,
     `<link rel="canonical" href="${escapeAttr(url)}" />`,

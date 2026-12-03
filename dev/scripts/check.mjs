@@ -193,7 +193,7 @@ if (/download=/i.test(speaking) || /Download the one-sheet/.test(speaking)) {
   fail('speaking page has a download control');
 }
 
-for (const file of ['robots.txt', 'sitemap.xml', 'favicon.png', 'og.png', 'photos/hero.svg']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'favicon.png', 'og.png', 'photos/hero-1280.webp', 'photos/headshot.jpg']) {
   if (!fs.existsSync(path.join(dist, file))) fail(`dist missing ${file}`);
 }
 

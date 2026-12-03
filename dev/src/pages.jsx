@@ -62,7 +62,7 @@ function PostCard({ post }) {
 export function HomePage() {
   return (
     <>
-      <section className="hero on-ink">
+      <section className="hero hero-home on-ink">
         <div className="hero-copy">
           <SellingHeadline />
           <p className="subhead">{SUBHEAD}</p>
@@ -81,7 +81,7 @@ export function HomePage() {
           </Actions>
         </div>
         <div className="hero-photo">
-          <Photo id="hero" priority mark />
+          <Photo id="hero" priority />
         </div>
       </section>
 
@@ -192,7 +192,7 @@ export function AboutPage() {
   return (
     <>
       <section className="about-intro on-ink">
-        <Photo id="aboutIntro" priority mark frame="frame-banner" />
+        <Photo id="aboutIntro" priority frame="frame-banner" />
         <div className="wrap intro-copy stack-lg">
           <SellingHeadline />
           <p className="plain-line">{PLAIN_LINE}</p>
@@ -272,7 +272,7 @@ export function SpeakingPage() {
           </Actions>
         </div>
         <div className="hero-photo">
-          <Photo id="speaking" priority mark />
+          <Photo id="speaking" priority />
         </div>
       </section>
 

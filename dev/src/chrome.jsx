@@ -122,18 +122,28 @@ export function Footer() {
   );
 }
 
-export function Photo({ id, priority = false, mark = false, frame = '' }) {
+export function Photo({ id, priority = false, frame = '' }) {
   const photo = photos[id];
+  const img = (
+    <img
+      src={photo.src}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      decoding="async"
+      loading={priority ? 'eager' : 'lazy'}
+    />
+  );
   return (
-    <figure className={`photo${mark ? ' photo-mark' : ''} ${frame}`.trim()}>
-      <img
-        src={photo.src}
-        alt={photo.alt}
-        width={photo.width}
-        height={photo.height}
-        decoding="async"
-        loading={priority ? 'eager' : 'lazy'}
-      />
+    <figure className={`photo photo-${id} ${frame}`.trim()}>
+      {photo.webp ? (
+        <picture>
+          <source type="image/webp" srcSet={photo.webp} sizes={photo.sizes} />
+          {img}
+        </picture>
+      ) : (
+        img
+      )}
     </figure>
   );
 }
